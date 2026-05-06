@@ -1,0 +1,276 @@
+/* ============================================================
+   USER FORM MODAL STYLES
+   ============================================================ */
+
+   .modal-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+    overflow: hidden;
+    width: 100%;
+  
+    &__header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 24px 24px 20px;
+      border-bottom: 1px solid #e2e7ef;
+      background: linear-gradient(135deg, #1c4980 0%, #2a6ab5 100%);
+    }
+  
+    &__icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  
+    &__title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-top: 4px;
+    }
+  
+    &__sub {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 3px;
+    }
+  
+    &__body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+  
+    &__footer {
+      padding: 18px 24px;
+      border-top: 1px solid #e2e7ef;
+      background: #fafbfd;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+  }
+  
+  .close-btn {
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  
+    &:hover {
+      background: rgba(255,255,255,0.25);
+      border-color: rgba(255,255,255,0.5);
+    }
+  }
+  
+  /* ── Form Fields ─────────────────────────────────────────────── */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  
+    &__label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #383838;
+      letter-spacing: 0.01em;
+    }
+  
+    &__input-wrap { position: relative; }
+  
+    &__icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+  
+    &__status {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+    }
+  
+    &__input {
+      width: 100%;
+      height: 48px;
+      padding: 0 44px 0 42px;
+      border: 1.5px solid #e2e7ef;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #1a1a2e;
+      background: white;
+      transition: all 0.2s;
+      outline: none;
+      font-family: inherit;
+  
+      &::placeholder { color: #9ca3af; }
+  
+      &:focus {
+        border-color: #1c4980;
+        box-shadow: 0 0 0 3px rgba(28,73,128,0.1);
+      }
+  
+      &--select {
+        appearance: none;
+        background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center;
+        cursor: pointer;
+      }
+    }
+  
+    &__error {
+      font-size: 12px;
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+  
+      &::before { content: '⚠'; font-size: 11px; }
+    }
+  
+    &--error {
+      .field__input {
+        border-color: #ef4444;
+        background: rgba(239,68,68,0.02);
+        &:focus { box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+      }
+      .field__icon { color: #ef4444; }
+    }
+  
+    &--valid {
+      .field__input { border-color: #10b981; }
+      .field__icon { color: #10b981; }
+    }
+  }
+  
+  /* ── Role Hint ────────────────────────────────────────────────── */
+  .role-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(28,73,128,0.05);
+    border: 1px solid rgba(28,73,128,0.15);
+    border-radius: 10px;
+    animation: fadeIn 0.2s ease;
+  
+    strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c4980;
+      display: block;
+      margin-bottom: 2px;
+    }
+  
+    p {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+  
+    &__icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+  
+      &[data-role="Admin"]  { background: rgba(28,73,128,0.15);  color: #1c4980; }
+      &[data-role="Editor"] { background: rgba(42,125,209,0.15); color: #2a7dd1; }
+      &[data-role="Viewer"] { background: rgba(16,185,129,0.15); color: #0a8f62; }
+    }
+  }
+  
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn-cancel {
+    height: 48px;
+    padding: 0 22px;
+    border: 1.5px solid #e2e7ef;
+    border-radius: 10px;
+    background: white;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  
+    &:hover:not(:disabled) { border-color: #383838; color: #383838; }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+  
+  .btn-submit {
+    height: 48px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 10px;
+    background: #1c4980;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(28,73,128,0.3);
+    font-family: inherit;
+  
+    &:hover:not(:disabled) {
+      background: #2a5fa5;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(28,73,128,0.4);
+    }
+  
+    &:active:not(:disabled) { transform: translateY(0); }
+  
+    &:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+  
+    &__spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }

@@ -1,0 +1,247 @@
+<div class="modal-card">
+  <!-- Header -->
+  <div class="modal-card__header">
+    <div class="modal-card__icon">
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M19 8v6M22 11h-6" />
+      </svg>
+    </div>
+    <div>
+      <h2 class="modal-card__title">Add New User</h2>
+      <p class="modal-card__sub">Fill in the details to create a team member</p>
+    </div>
+    <button
+      class="close-btn"
+      type="button"
+      (click)="onCancel()"
+      aria-label="Close"
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="modal-card__body">
+      <!-- Name -->
+      <div
+        class="field"
+        [class.field--error]="name.invalid && name.touched"
+        [class.field--valid]="name.valid && name.touched"
+      >
+        <label class="field__label" for="name">Full Name</label>
+        <div class="field__input-wrap">
+          <svg
+            class="field__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <input
+            id="name"
+            type="text"
+            class="field__input"
+            formControlName="name"
+            placeholder="e.g. Jane Doe"
+            autocomplete="name"
+          />
+          <div class="field__status" *ngIf="name.touched">
+            <svg
+              *ngIf="name.valid"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#10b981"
+              stroke-width="2.5"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <svg
+              *ngIf="name.invalid"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="2.5"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+          </div>
+        </div>
+        <p class="field__error" *ngIf="name.invalid && name.touched">
+          {{ getNameError() }}
+        </p>
+      </div>
+
+      <!-- Email -->
+      <div
+        class="field"
+        [class.field--error]="email.invalid && email.touched"
+        [class.field--valid]="email.valid && email.touched"
+      >
+        <label class="field__label" for="email">Email Address</label>
+        <div class="field__input-wrap">
+          <svg
+            class="field__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <input
+            id="email"
+            type="email"
+            class="field__input"
+            formControlName="email"
+            placeholder="e.g. jane@company.com"
+            autocomplete="email"
+          />
+          <div class="field__status" *ngIf="email.touched">
+            <svg
+              *ngIf="email.valid"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#10b981"
+              stroke-width="2.5"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <svg
+              *ngIf="email.invalid"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ef4444"
+              stroke-width="2.5"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+          </div>
+        </div>
+        <p class="field__error" *ngIf="email.invalid && email.touched">
+          {{ getEmailError() }}
+        </p>
+      </div>
+
+      <!-- Role -->
+      <div
+        class="field"
+        [class.field--error]="role.invalid && role.touched"
+        [class.field--valid]="role.valid && role.touched"
+      >
+        <label class="field__label" for="role">Role</label>
+        <div class="field__input-wrap">
+          <svg
+            class="field__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+          </svg>
+          <select
+            id="role"
+            class="field__input field__input--select"
+            formControlName="role"
+          >
+            <option value="" disabled>Choose a role...</option>
+            <option value="Admin">Admin</option>
+            <option value="Editor">Editor</option>
+            <option value="Viewer">Viewer</option>
+          </select>
+        </div>
+        <p class="field__error" *ngIf="role.invalid && role.touched">
+          {{ getRoleError() }}
+        </p>
+      </div>
+
+      <!-- Role Description -->
+      <div class="role-hint" *ngIf="role.value">
+        <div class="role-hint__icon" [attr.data-role]="role.value">
+          {{ role.value.charAt(0) }}
+        </div>
+        <div>
+          <strong>{{ role.value }}</strong>
+          <p *ngIf="role.value === 'Admin'">
+            Full access to all settings and user management.
+          </p>
+          <p *ngIf="role.value === 'Editor'">
+            Can create and edit content, limited settings access.
+          </p>
+          <p *ngIf="role.value === 'Viewer'">
+            Read-only access to content and reports.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-card__footer">
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="onCancel()"
+        [disabled]="isSubmitting"
+      >
+        Cancel
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+        <span class="btn-submit__spinner" *ngIf="isSubmitting"></span>
+        <svg
+          *ngIf="!isSubmitting"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        {{ isSubmitting ? "Adding..." : "Add User" }}
+      </button>
+    </div>
+  </form>
+</div>
